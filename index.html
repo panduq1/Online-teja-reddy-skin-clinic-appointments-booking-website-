@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Teja Reddy Skin Clinic</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<style>
+:root{--peach1:#ffe9de;--peach2:#fff3ee;--accent:#d96436;--gold:#f4c25b;--text:#2b2b2b}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,system-ui,Segoe UI,Roboto,'Poppins',sans-serif;background:linear-gradient(135deg,var(--peach1),var(--peach2));color:var(--text)}
+.container{max-width:980px;margin:20px auto;padding:0 16px}
+header{text-align:center;padding:18px 12px}
+.logo-full{width:320px;height:auto;display:block;margin:0 auto}
+h1{margin:12px 0 4px;font-size:2rem;color:var(--accent);font-weight:700}
+.tag{margin:0;color:#6b4b3a;opacity:0.95;font-style:italic}
+.card{background:#fff;border-radius:14px;padding:18px;margin:18px 0;box-shadow:0 12px 30px rgba(20,20,20,0.06)}
+.btn{background:linear-gradient(90deg,var(--accent),var(--gold));color:#fff;border:0;padding:12px;border-radius:12px;font-weight:700;cursor:pointer;margin-top:14px}
+.form-row{display:flex;gap:10px}
+.form-col{flex:1}
+input,select,button{width:100%;padding:10px;border-radius:8px;border:1px solid #ffd9c8;margin-top:8px}
+.wa{position:fixed;right:18px;bottom:18px;width:64px;height:64px;background:#25D366;border-radius:999px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:28px;z-index:999}
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,0.35);display:none;align-items:center;justify-content:center;z-index:1200}
+.modal{background:#fff;padding:20px;border-radius:12px;max-width:420px;text-align:center;box-shadow:0 18px 50px rgba(0,0,0,0.28);animation:pop .28s ease forwards}
+@keyframes pop{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:scale(1)}}
+table{width:100%;border-collapse:collapse;margin-top:12px;font-size:15px}
+th,td{padding:10px;border-bottom:1px solid #f6e3db;text-align:left}
+.clear{background:#ff8a5c;border:0;color:#fff;padding:9px 12px;border-radius:10px;cursor:pointer;margin-top:12px}
+</style>
+</head>
+<body>
+<header>
+  <img id="siteLogo" class="logo-full" src="logo.png" alt="Clinic logo">
+  <div class="container"><h1>Teja Reddy Skin Clinic</h1><p class="tag">Brighter your skin from inside</p></div>
+</header>
+
+<main class="container">
+  <section class="card">
+    <h2>Book an Appointment</h2>
+    <form id="bookingForm">
+      <label>Full name</label>
+      <input id="name" required />
+      <div class="form-row">
+        <div class="form-col"><label>Age</label><input id="age" type="number" min="1" required></div>
+        <div class="form-col"><label>Gender</label><select id="gender" required><option value="">Select</option><option>Male</option><option>Female</option><option>Other</option></select></div>
+      </div>
+      <div class="form-row">
+        <div class="form-col"><label>Select date</label><input id="date" type="date" required></div>
+        <div class="form-col"><label>Session</label><select id="session" required><option value="">Select</option><option value="Morning">Morning</option><option value="Evening">Evening</option></select></div>
+      </div>
+      <label>Email</label>
+      <input id="email" type="email" required>
+      <button class="btn" type="submit">Book Now</button>
+      <div style="font-size:13px;color:#6b4b3a;margin-top:8px">* Morning disabled for same-day after 12:00 PM</div>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2>Clinic Address</h2>
+    <a class="btn" href="https://maps.app.goo.gl/wh5u5QoruFdmrLXW7" target="_blank" rel="noopener">📍 Get Directions</a>
+    <p style="margin-top:10px">Beside Vihara Grand, NGO's Colony Main Road,<br>Bhavani Nagar, Hanamakonda, Telangana</p>
+    <div><a href="tel:+919505440175">📞 +91 9505440175</a> &nbsp; <a href="mailto:tejareddyskinclinic@gmail.com">✉️ tejareddyskinclinic@gmail.com</a></div>
+  </section>
+
+  <section class="card" id="doctor-section">
+    <h2>Doctor Dashboard (Hidden)</h2>
+    <div style="max-width:480px;margin:0 auto">
+      <input id="docPass" type="password" placeholder="Enter password (doctor)">
+      <div style="display:flex;gap:8px;margin-top:8px">
+        <button id="docLogin" class="btn" style="flex:1">Login</button>
+        <button id="docLogout" class="clear" style="display:none;background:#ddd;color:#333">Logout</button>
+      </div>
+    </div>
+
+    <div id="dashboard" style="display:none;margin-top:14px">
+      <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">
+        <div style="font-weight:800">Total: <span id="total">0</span></div>
+        <div style="color:#666">(<span id="todayCount">0</span> today • <span id="tomorrowCount">0</span> tomorrow)</div>
+      </div>
+
+      <div style="overflow:auto;margin-top:12px">
+        <table id="apptTable"><thead><tr><th>Name</th><th>Age</th><th>Gender</th><th>Date</th><th>Session</th><th>Email</th><th>Booked At</th></tr></thead><tbody id="apptBody"><tr><td colspan="7" style="text-align:center;color:#777">No appointments</td></tr></tbody></table>
+      </div>
+
+      <div style="margin-top:12px;display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+        <button id="clearAll" class="clear">🧹 Clear All</button>
+        <input id="logoFile" type="file" accept="image/*" style="display:none">
+        <button id="changeLogo" class="btn" style="margin-left:auto">Change Logo</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<a class="wa" href="https://wa.me/919505440175" target="_blank" rel="noopener" title="Chat on WhatsApp">💬</a>
+
+<div class="overlay" id="overlay" aria-hidden="true" style="display:none;align-items:center;justify-content:center">
+  <div class="modal">
+    <div style="font-size:18px;font-weight:700">✅ Thank you</div>
+    <div style="margin-top:8px;color:#444">Your appointment has been booked successfully.</div>
+    <button onclick="closeOverlay()">OK</button>
+  </div>
+</div>
+
+<!-- Supabase client -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script>
+/* === CONFIG: your Supabase values (already filled) === */
+const SUPABASE_URL = "https://zfmonmfjyjsipydtugmu.supabase.co";
+const SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InpmbW9ubWZqeWpzaXB5ZHR1Z211Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjQyNTYzNjksImV4cCI6MjA3OTgzMjM2OX0.nTn1ZUKPRgIwLhvdar2nPwNoc5llTMS4EkH9iqv66k8";
+
+/* initialize Supabase client */
+const supabase = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+/* --- IMPORTANT:
+   You must create the 'appointments' table (SQL below) and a Storage bucket 'logos' (public)
+   in Supabase dashboard before using the site.
+*/
+
+const DOCTOR_PASS = "9699";
+const dateEl = document.getElementById("date");
+const bookingForm = document.getElementById("bookingForm");
+const overlay = document.getElementById("overlay");
+const apptBody = document.getElementById("apptBody");
+const totalEl = document.getElementById("total");
+const todayCountEl = document.getElementById("todayCount");
+const tomorrowCountEl = document.getElementById("tomorrowCount");
+const logoFile = document.getElementById("logoFile");
+const siteLogo = document.getElementById("siteLogo");
+
+function setToday(){ const t=new Date().toISOString().split('T')[0]; if(dateEl){ dateEl.min=t; dateEl.value=t; } }
+setToday();
+
+function updateSession(){
+  const selected = dateEl.value;
+  const today = new Date().toISOString().split('T')[0];
+  const hours = new Date().getHours();
+  const morningOpt = Array.from(document.getElementById('session').options).find(o=>o.value==='Morning');
+  if(selected===today && hours>=12){ if(morningOpt) morningOpt.disabled=true; if(document.getElementById('session').value==='Morning') document.getElementById('session').value=''; }
+  else { if(morningOpt) morningOpt.disabled=false; }
+}
+if(dateEl){ dateEl.addEventListener('change', updateSession); setInterval(updateSession,60000); updateSession(); }
+
+bookingForm.addEventListener('submit', async (e)=>{
+  e.preventDefault();
+  updateSession();
+  const appt = {
+    name: document.getElementById('name').value.trim(),
+    age: parseInt(document.getElementById('age').value,10),
+    gender: document.getElementById('gender').value,
+    date: document.getElementById('date').value,
+    session: document.getElementById('session').value,
+    email: document.getElementById('email').value.trim()
+  };
+  if(!appt.name||!appt.age||!appt.gender||!appt.date||!appt.session||!appt.email){ alert('Please fill all fields'); return; }
+
+  // INSERT into Supabase table 'appointments'
+  const { data, error } = await supabase.from('appointments').insert([appt]);
+  if(error){ console.error(error); alert('Save error: ' + error.message); return; }
+  openOverlay();
+  bookingForm.reset(); setToday(); updateSession();
+});
+
+function openOverlay(){ overlay.style.display='flex'; overlay.setAttribute('aria-hidden','false'); }
+function closeOverlay(){ overlay.style.display='none'; overlay.setAttribute('aria-hidden','true'); }
+
+document.getElementById('docLogin').addEventListener('click', async ()=>{
+  const p = document.getElementById('docPass').value || '';
+  if(p !== DOCTOR_PASS){ alert('Incorrect password'); return; }
+  document.getElementById('dashboard').style.display='block';
+  document.getElementById('docLogout').style.display='inline-block';
+  document.getElementById('docLogin').style.display='none';
+  document.getElementById('docPass').style.display='none';
+  await renderDashboard();
+  document.getElementById('dashboard').scrollIntoView({behavior:'smooth'});
+});
+
+document.getElementById('docLogout').addEventListener('click', ()=>{
+  document.getElementById('dashboard').style.display='none';
+  document.getElementById('docLogout').style.display='none';
+  document.getElementById('docLogin').style.display='inline-block';
+  document.getElementById('docPass').style.display='inline-block';
+  document.getElementById('docPass').value='';
+});
+
+async function renderDashboard(){
+  try{
+    const today = new Date().toISOString().split('T')[0];
+    const tomorrow = new Date(Date.now()+86400000).toISOString().split('T')[0];
+    const { data, error } = await supabase
+      .from('appointments')
+      .select('*')
+      .or(`date.eq.${today},date.eq.${tomorrow}`)
+      .order('created_at', { ascending: false });
+    if(error) throw error;
+    const arr = data || [];
+    totalEl.textContent = arr.length;
+    todayCountEl.textContent = arr.filter(a=>a.date===today).length;
+    tomorrowCountEl.textContent = arr.filter(a=>a.date===tomorrow).length;
+    if(arr.length===0){ apptBody.innerHTML = '<tr><td colspan="7" style="text-align:center;color:#777">No appointments</td></tr>'; return; }
+    apptBody.innerHTML = arr.map(a=>`<tr><td>${escapeHtml(a.name)}</td><td>${escapeHtml(a.age)}</td><td>${escapeHtml(a.gender)}</td><td>${escapeHtml(a.date)}</td><td>${escapeHtml(a.session)}</td><td><a href="mailto:${encodeURIComponent(a.email)}">${escapeHtml(a.email)}</a></td><td>${new Date(a.created_at).toLocaleString()}</td></tr>`).join('');
+  }catch(err){ console.error(err); apptBody.innerHTML = '<tr><td colspan="7" style="text-align:center;color:#777">Error loading</td></tr>'; }
+}
+
+document.getElementById('clearAll').addEventListener('click', async ()=>{
+  if(!confirm('Clear all appointments from Supabase? This cannot be undone.')) return;
+  try{
+    const { error } = await supabase.from('appointments').delete().neq('id', null);
+    if(error) throw error;
+    await renderDashboard();
+  }catch(err){ alert('Error clearing: ' + err.message); }
+});
+
+/* Change logo: upload to Supabase Storage bucket 'logos' (bucket MUST exist and be public) */
+document.getElementById('changeLogo').addEventListener('click', ()=> document.getElementById('logoFile').click());
+logoFile.addEventListener('change', async (e)=>{
+  const f = e.target.files[0]; if(!f) return;
+  const filePath = 'logo.png'; // overwrite same path
+  try{
+    const { data, error } = await supabase.storage.from('logos').upload(filePath, f, { upsert: true });
+    if(error) throw error;
+    const { data: pub, error: pubErr } = supabase.storage.from('logos').getPublicUrl(filePath);
+    if(pubErr) console.warn(pubErr);
+    if(pub && pub.publicUrl) siteLogo.src = pub.publicUrl;
+    alert('Logo uploaded successfully');
+  }catch(err){ console.error(err); alert('Upload error: ' + err.message); }
+});
+
+/* helper */
+function escapeHtml(s){ if(!s) return ''; return String(s).replace(/[&<>"'`]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;','`':'&#96;'}[c])); }
+</script>
+</body>
+</html>
